@@ -39,7 +39,7 @@ body.busy .card form{display:none}body.busy .load{display:block}
   <img src="icone-192.png" alt="">
   <h1>Mapa NuRec</h1>
   <form id="f" autocomplete="off">
-    <p>Retrato do dia do Mapa Empresarial. Digite a senha da diretoria.</p>
+    <p>Retrato do dia, só leitura. Digite a senha da diretoria.</p>
     <input type="password" id="pw" placeholder="Senha" inputmode="numeric" aria-label="Senha" autocomplete="current-password">
     <label class="lb"><input type="checkbox" id="lembrar" checked> Lembrar neste aparelho</label>
     <button id="ok" type="submit">Entrar</button>
@@ -52,7 +52,10 @@ body.busy .card form{display:none}body.busy .load{display:block}
 var K="nurec-hub-senha",$=function(s){return document.querySelector(s)};
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 var pacote=null;
-function baixar(){if(pacote)return Promise.resolve(pacote);return fetch("mapa.enc.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("sem retrato");return r.json()}).then(function(j){pacote=j;return j})}
+var SIS={mapa:"Mapa",fin:"Financeiro",av:"Audiovisual",proc:"Processos",bdr:"BDR de Vendas",esc:"Escritório",traf:"Tráfego Pago"};
+var S=(new URLSearchParams(location.search).get("s")||"mapa");if(!SIS[S])S="mapa";
+if(S!=="mapa"){document.title=SIS[S]+" NuRec";var t=document.querySelector("h1");if(t)t.textContent=SIS[S]+" NuRec";var l=document.getElementById("load");if(l)l.textContent="Abrindo "+SIS[S]+"…"}
+function baixar(){if(pacote)return Promise.resolve(pacote);return fetch(S+".enc.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("sem retrato");return r.json()}).then(function(j){pacote=j;return j})}
 var chaveJ=null;
 async function abrir(senha){
   var j=await baixar(),enc=new TextEncoder();
@@ -75,7 +78,7 @@ async function tentar(senha,salvar){
 }
 $("#f").addEventListener("submit",function(e){e.preventDefault();var s=$("#pw").value.trim();if(!s)return;tentar(s,$("#lembrar").checked)});
 var salva=null;try{salva=localStorage.getItem(K)}catch(_){}
-if(salva)tentar(salva,true);else setTimeout(function(){$("#pw").focus()},200);
+if(salva)tentar(salva,true);else setTimeout(function(){var e=$("#pw");if(e)e.focus()},200);
 })();
 </script>
 </body>
