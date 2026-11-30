@@ -2,41 +2,75 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Mapa NuRec</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mapa NuRec">
-<meta name="application-name" content="Mapa NuRec">
 <meta name="theme-color" content="#01384c">
-<link rel="apple-touch-icon" href="https://nureccompany-techempresainteligente.github.io/Resultados/hub/icone-180.png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="manifest" href="manifest.json">
 <style>
 :root{color-scheme:dark}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(90deg,#000a0d,#01384c 45%,#01516f 70%,#008abd);color:#fff;font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
-img{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-p{opacity:.8;margin:18px 0 10px}
-a{color:#ace8ff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#000a0d}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(70vmax 60vmax at 10% -10%,rgba(0,138,189,.35),transparent 60%),radial-gradient(60vmax 50vmax at 110% 110%,rgba(1,81,111,.55),transparent 60%),linear-gradient(160deg,#000a0d,#01384c 70%,#01516f);color:#fff;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.card{width:min(360px,100%);text-align:center;padding:28px 22px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.card img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+h1{font-size:22px;margin:16px 0 4px;letter-spacing:-.01em}
+p{margin:0 0 18px;color:#bfe7f8;font-size:13.5px}
+input[type=password]{width:100%;font:600 16px system-ui;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,10,13,.45);color:#fff;text-align:center;letter-spacing:.08em;outline:none}
+input[type=password]:focus{border-color:#7fd4fb}
+label.lb{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 16px;font-size:13px;color:#cfeefc}
+button{width:100%;font:700 15px system-ui;padding:14px;border-radius:999px;border:0;color:#fff;background:linear-gradient(120deg,#01516f,#008abd);cursor:pointer}
+button:disabled{opacity:.6}
+.err{color:#ff9b8a;font-size:13px;min-height:18px;margin:10px 0 0}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-3px)}}
+.load{display:none;color:#cfeefc}
+body.busy .card form{display:none}body.busy .load{display:block}
 </style>
 </head>
 <body>
-<main>
+<main class="card">
   <img src="icone-192.png" alt="">
-  <div id="add" hidden>
-    <h1 style="font-size:22px;margin:18px 0 6px">Mapa NuRec</h1>
-    <p style="max-width:300px;margin:0 auto 18px">Agora adicione esta página à tela inicial:<br><b>iPhone:</b> compartilhar e "Adicionar à Tela de Início".<br><b>Android:</b> menu ⋮ e "Adicionar à tela inicial".</p>
-    <a href="https://claude.ai/artifact/Jo8KL8XbvAmTBfmwmBhbQq">Abrir o Mapa agora</a>
-  </div>
-  <div id="go" hidden><p>Abrindo o Mapa Empresarial…</p><a href="https://claude.ai/artifact/Jo8KL8XbvAmTBfmwmBhbQq">Toque aqui se não abrir sozinho</a></div>
+  <h1>Mapa NuRec</h1>
+  <form id="f" autocomplete="off">
+    <p>Retrato do dia do Mapa Empresarial. Digite a senha da diretoria.</p>
+    <input type="password" id="pw" placeholder="Senha" aria-label="Senha" autocomplete="current-password">
+    <label class="lb"><input type="checkbox" id="lembrar" checked> Lembrar neste aparelho</label>
+    <button id="ok" type="submit">Entrar</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <div class="load" id="load">Abrindo o Mapa…</div>
 </main>
 <script>
-/* Só redireciona quando aberto pelo ícone da tela inicial (endereço com ?abrir=1).
-   Na primeira visita a página fica parada para dar tempo de adicionar o atalho com o ícone NuRec. */
-(function(){var U="https://claude.ai/artifact/Jo8KL8XbvAmTBfmwmBhbQq";
-var abrir=/[?&]abrir=1/.test(location.search)||matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-if(abrir){document.getElementById("go").hidden=false;setTimeout(function(){location.replace(U)},250)}
-else{document.getElementById("add").hidden=false;try{history.replaceState(null,"",location.pathname+"?abrir=1")}catch(e){}}})();
+(function(){
+var K="nurec-hub-senha",$=function(s){return document.querySelector(s)};
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+var pacote=null;
+function baixar(){if(pacote)return Promise.resolve(pacote);return fetch("mapa.enc.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("sem retrato");return r.json()}).then(function(j){pacote=j;return j})}
+async function abrir(senha){
+  var j=await baixar(),enc=new TextEncoder();
+  var base=await crypto.subtle.importKey("raw",enc.encode(senha),"PBKDF2",false,["deriveKey"]);
+  var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(j.salt),iterations:j.it,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(j.iv)},key,b64(j.ct)));
+  return html;
+}
+function mostrar(html){document.open();document.write(html);document.close()}
+function erro(m){document.body.classList.remove("busy");$("#err").textContent=m;var c=$(".card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
+async function tentar(senha,salvar){
+  document.body.classList.add("busy");
+  try{var html=await abrir(senha);try{if(salvar)localStorage.setItem(K,senha);else localStorage.removeItem(K)}catch(_){}mostrar(html)}
+  catch(e){if(e&&e.message==="sem retrato")erro("O retrato de hoje ainda não está pronto. Tente de novo em alguns minutos.");else{try{localStorage.removeItem(K)}catch(_){}erro("Senha incorreta.")}}
+}
+$("#f").addEventListener("submit",function(e){e.preventDefault();var s=$("#pw").value.trim();if(!s)return;tentar(s,$("#lembrar").checked)});
+var salva=null;try{salva=localStorage.getItem(K)}catch(_){}
+if(salva)tentar(salva,true);else setTimeout(function(){$("#pw").focus()},200);
+})();
 </script>
 </body>
 </html>
