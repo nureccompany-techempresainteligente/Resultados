@@ -1,7 +1,8 @@
 {
   "name": "Mapa NuRec",
   "short_name": "Mapa NuRec",
-  "start_url": "./",
+  "start_url": "./?abrir=1",
+  "id": "./?abrir=1",
   "display": "browser",
   "background_color": "#01384c",
   "theme_color": "#01384c",
