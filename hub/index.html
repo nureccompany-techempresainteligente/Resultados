@@ -53,12 +53,18 @@ var K="nurec-hub-senha",$=function(s){return document.querySelector(s)};
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 var pacote=null;
 function baixar(){if(pacote)return Promise.resolve(pacote);return fetch("mapa.enc.json?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("sem retrato");return r.json()}).then(function(j){pacote=j;return j})}
+var chaveJ=null;
 async function abrir(senha){
   var j=await baixar(),enc=new TextEncoder();
+  if(!chaveJ)chaveJ=await fetch("chave.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()});
+  var pk=chaveJ.priv;
   var base=await crypto.subtle.importKey("raw",enc.encode(senha),"PBKDF2",false,["deriveKey"]);
-  var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(j.salt),iterations:j.it,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-  var html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(j.iv)},key,b64(j.ct)));
-  return html;
+  var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(pk.salt),iterations:pk.it,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var privRaw=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(pk.iv)},k,b64(pk.ct));
+  var priv=await crypto.subtle.importKey("pkcs8",privRaw,{name:"RSA-OAEP",hash:"SHA-256"},false,["decrypt"]);
+  var raw=await crypto.subtle.decrypt({name:"RSA-OAEP"},priv,b64(j.wk));
+  var aes=await crypto.subtle.importKey("raw",raw,{name:"AES-GCM"},false,["decrypt"]);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(j.iv)},aes,b64(j.ct)));
 }
 function mostrar(html){document.open();document.write(html);document.close()}
 function erro(m){document.body.classList.remove("busy");$("#err").textContent=m;var c=$(".card");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}
