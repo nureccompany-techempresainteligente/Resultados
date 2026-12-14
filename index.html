@@ -544,6 +544,40 @@ html.thm-swap::view-transition-new(root){z-index:2}
 .cmodal{position:fixed;inset:0;z-index:60;background:rgba(2,16,24,.6);display:grid;place-items:center;padding:16px}
 .csheet{width:min(920px,100%);max-height:100%;overflow:hidden;background:var(--surface);border-radius:18px;display:grid;grid-template-rows:auto 1fr}
 .csh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+/* painel de contratos da NuRec */
+.pnl-open{display:block;margin:14px auto 0;border:0;background:none;color:var(--muted);opacity:.45;font:500 11.5px var(--mono);letter-spacing:.08em;cursor:pointer;padding:6px 8px}
+.pnl-open:hover,.pnl-open:focus-visible{opacity:1;color:var(--accent)}
+.pnl{position:fixed;inset:0;z-index:55;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.pnl .ph{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.pnl .ph .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.pnl .ph h1{font-size:clamp(18px,2.4vw,22px);margin:0}.pnl .ph .sp{flex:1}
+.pnl .pt{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px}
+.pnl .pt button{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 13px var(--body);padding:9px 14px;border-radius:999px;cursor:pointer}
+.pnl .pt button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pnl .pbody{padding:10px 0 60px}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+.pk div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}.pk b{display:block;font:600 26px var(--mono)}.pk span{font-size:12.5px;color:var(--muted)}
+.pf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pf button{border:1px solid var(--line);background:none;color:var(--muted);font:600 12px var(--body);padding:6px 11px;border-radius:999px;cursor:pointer}.pf button.on{color:var(--fg);border-color:var(--fg)}
+.pc{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px 16px;margin-bottom:10px;display:grid;gap:10px}
+.pc .r1{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pc .r1 h3{font-size:16px;margin:0;flex:1;min-width:180px}
+.pc .doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.pc .doc b{font-family:var(--display);font-size:14.5px}.pc .doc small{display:block;font:12px var(--mono);color:var(--muted);margin-top:3px}
+.pc .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pc .acts .btn{padding:7px 11px;font-size:12.5px;width:auto}
+.pill.good{background:var(--good-soft,rgba(40,160,90,.14));color:var(--good,#2a9d5c)}
+.pform{display:grid;gap:16px;max-width:760px}
+.pform select,.pform .cfield input:not([type=checkbox]){font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px 12px;width:100%}
+.pdrop{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface)}
+.pdrop.on{border-color:var(--accent);color:var(--fg)}.pdrop input{display:none}
+.prub{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface)}
+.prub img{height:64px;max-width:240px;background:#fff;border-radius:8px;padding:4px}
+.ps{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.ps .cfield input{font-size:14.5px;padding:9px 10px}
+.ps .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.ps .acts .btn{width:auto;padding:8px 13px;font-size:13px}
+@media (max-width:760px){.pk{grid-template-columns:1fr 1fr}.ps{grid-template-columns:1fr 1fr}.pc .doc{grid-template-columns:1fr}.pc .acts{justify-content:flex-start}}
+.pform .ccheck input{width:18px;height:18px;padding:0;flex:none}
+
 
 /* indicadores de desempenho (tráfego pago) */
 .saude{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
@@ -629,6 +663,7 @@ html.thm-swap::view-transition-new(root){z-index:2}
       <p class="err" id="err" role="alert"></p>
       <button class="btn btn-primary" type="submit" id="go">Entrar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="hint">Digite o @ do seu perfil no Instagram, como você recebeu da NuRec.</p>
+      <button class="pnl-open" type="button" id="pnlOpen" aria-label="Área da NuRec">NuRec</button>
     </form>
   </div>
 </section>
@@ -935,7 +970,7 @@ function ctrAssinatura(c,el,k){
     sb.disabled=true;sb.textContent="Assinando...";el.querySelector("#cse").textContent="";
     try{
       const png=rubricaPng(cv);const quando=new Date();
-      const pdf=await ctrMontaPdf(orig.bytes,{titulo:k.titulo,cliente:c.nome,nome,doc,quando,hash:orig.hash,png,ua:navigator.userAgent});
+      const pdf=await ctrMontaPdf(orig.bytes,{titulo:k.titulo,nurec:k.nurec,cliente:c.nome,nome,doc,quando,hash:orig.hash,png,ua:navigator.userAgent});
       await ctrApi({acao:"assinar",cid:c.id,senha:ctrSenha(c.id),id:k.id,nome,doc,hash:orig.hash,ua:navigator.userAgent,pdf64:bytes64(pdf)});
       CTR[c.id].pdf={};toast("Contrato assinado. Obrigado!");
       const j=await ctrApi({acao:"listar",cid:c.id,senha:ctrSenha(c.id)});CTR[c.id].docs=j.docs;ctrMostra(c,el);
@@ -958,16 +993,16 @@ async function ctrMontaPdf(bytes,x){
   const txt=s=>String(s).replace(/[^\x20-\x7E -ÿ]/g,"");
   const azul=rgb(.04,.16,.29),cinza=rgb(.38,.42,.47);
   /* carimbo em todas as páginas do contrato */
-  doc.getPages().forEach((p,i,arr)=>{const {width}=p.getSize();p.drawText(txt(`Assinado eletronicamente por ${x.nome} em ${dh} · Código ${cod} · Página ${i+1} de ${arr.length+1}`),{x:28,y:14,size:7,font:f,color:cinza,maxWidth:width-56})});
+  doc.getPages().forEach((p,i,arr)=>{const {width}=p.getSize();p.drawText(txt(`Assinado eletronicamente ${x.nurec?"pela contratada NuRec e ":""}por ${x.nome} em ${dh} · Código ${cod} · Página ${i+1} de ${arr.length+1}`),{x:28,y:14,size:7,font:f,color:cinza,maxWidth:width-56})});
   /* certificado */
   const pg=doc.addPage([595.28,841.89]);let y=790;const L=50,W=495;
   const linha=(rot,val,size=10.5)=>{pg.drawText(txt(rot),{x:L,y,size:8.5,font:fb,color:cinza});y-=14;wrap(val,size).forEach(t=>{pg.drawText(t,{x:L,y,size,font:f,color:azul});y-=size+4});y-=8};
   const wrap=(s,size)=>{const w=txt(s).split(" ");const out=[];let cur="";w.forEach(p=>{const t=cur?cur+" "+p:p;if(f.widthOfTextAtSize(t,size)>W){out.push(cur);cur=p}else cur=t});if(cur)out.push(cur);return out};
   pg.drawText("NuRec",{x:L,y,size:13,font:fb,color:azul});y-=34;
-  pg.drawText(txt("Certificado de assinatura eletrônica"),{x:L,y,size:20,font:fb,color:azul});y-=18;
+  pg.drawText(txt(x.nurec?"Assinatura do contratante":"Certificado de assinatura eletrônica"),{x:L,y,size:20,font:fb,color:azul});y-=18;
   pg.drawRectangle({x:L,y,width:W,height:1.2,color:azul});y-=26;
   linha("DOCUMENTO",x.titulo);
-  linha("CONTRATANTE",x.cliente);
+  linha("CONTRATANTE",x.cliente);if(x.nurec)linha("CONTRATADA",`NuRec Company, assinado por ${x.nurec.nome} em ${fmtDH(x.nurec.em)} (página "Assinatura da contratada")`);
   linha("ASSINADO POR",`${x.nome}, ${x.doc.length===11?"CPF":"CNPJ"} ${fmtDoc(x.doc)}`);
   linha("DATA E HORA (HORÁRIO DE BRASÍLIA)",dh);
   linha("CÓDIGO DE VERIFICAÇÃO (SHA-256 DO DOCUMENTO ORIGINAL)",x.hash,8.5);
@@ -977,9 +1012,182 @@ async function ctrMontaPdf(bytes,x){
   pg.drawImage(img,{x:L+12,y:y-ih-6,width:iw,height:ih});y-=ih+40;
   wrap("O signatário acessou a área protegida do cliente com senha pessoal, leu o documento até o fim, declarou concordar com seus termos e o assinou eletronicamente, nos termos do art. 10, § 2º, da Medida Provisória 2.200-2/2001 e da Lei 14.063/2020. O código de verificação identifica o documento original; qualquer alteração no conteúdo gera um código diferente. A NuRec guarda uma cópia deste documento e o registro da assinatura.",9).forEach(t=>{pg.drawText(t,{x:L,y,size:9,font:f,color:cinza});y-=13});
   y-=10;pg.drawText(txt("NuRec · CNPJ 65.562.025/0001-24 · nureccompany@gmail.com"),{x:L,y,size:8.5,font:f,color:cinza});
-  pg.drawText(txt(`Assinado eletronicamente por ${x.nome} em ${dh} · Código ${cod} · Página ${doc.getPageCount()} de ${doc.getPageCount()}`),{x:28,y:14,size:7,font:f,color:cinza,maxWidth:540});
+  pg.drawText(txt(`Assinado eletronicamente ${x.nurec?"pela contratada NuRec e ":""}por ${x.nome} em ${dh} · Código ${cod} · Página ${doc.getPageCount()} de ${doc.getPageCount()}`),{x:28,y:14,size:7,font:f,color:cinza,maxWidth:540});
   return await doc.save();
 }
+
+
+/* ---------- painel de contratos da NuRec (administrador, só no site dos clientes) ---------- */
+const PNL={tok:"",tab:"quadro",filtro:"todos",cli:[],rub:null};
+function pnlTok(v){if(v!==undefined){PNL.tok=v;try{v?sessionStorage.setItem("nurec-pnl-tok",v):sessionStorage.removeItem("nurec-pnl-tok")}catch(_){}}
+  if(!PNL.tok){try{PNL.tok=sessionStorage.getItem("nurec-pnl-tok")||""}catch(_){}}return PNL.tok}
+async function pnlApi(body){try{return await ctrApi({...body,tok:pnlTok()})}catch(e){if(e.code==="sessao"){pnlTok("");pnlFecha();pnlPorta("Sua sessão do painel terminou. Entre de novo.")}throw e}}
+function pnlErro(e){const c=e&&e.code;if(c==="senha")return "Senha incorreta.";if(c==="bloqueado")return "Muitas tentativas erradas. Por segurança, tente de novo em 15 minutos.";if(c==="sessao")return "Sessão encerrada. Entre de novo.";
+  if(c&&!/falha/.test(c))return c.charAt(0).toUpperCase()+c.slice(1)+".";return "Não consegui falar com o servidor agora. Confira a internet e tente de novo."}
+const pnlPasta=id=>"https://drive.google.com/drive/folders/"+id;
+function pnlPorta(msg){
+  if(!/github\.io$/.test(location.hostname)){toast("O painel de contratos abre só no site dos clientes.");window.open(PUB_URL,"_blank","noopener");return}
+  if(pnlTok()){pnlAbre();return}
+  if($("#pnlLogin"))return;
+  const m=document.createElement("div");m.className="cmodal";m.id="pnlLogin";
+  m.innerHTML=`<div class="csheet" role="dialog" aria-modal="true" aria-label="Painel da NuRec" style="width:min(440px,100%)"><form class="cporta" style="padding:22px" autocomplete="off"><span class="cic">${ICO.lock}</span><span class="eyebrow">Acesso restrito</span><h2>Painel da NuRec</h2>
+    <label class="cfield">Senha de administrador<input type="password" name="s" autocomplete="current-password" required maxlength="80"></label><p class="cerr" role="alert">${msg?esc(msg):""}</p>
+    <div style="display:flex;gap:8px;width:100%"><button class="btn btn-ghost" type="button" data-x style="width:auto">Cancelar</button><button class="btn btn-primary" type="submit" style="flex:1">${ICO.lock}Entrar</button></div></form></div>`;
+  document.body.appendChild(m);const f=m.querySelector("form"),inp=f.querySelector("input"),b=f.querySelector("[type=submit]");setTimeout(()=>inp.focus(),60);
+  const close=()=>m.remove();m.querySelector("[data-x]").onclick=close;m.addEventListener("click",e=>{if(e.target===m)close()});
+  f.addEventListener("submit",async e=>{e.preventDefault();const s=inp.value.trim();if(!s)return;b.disabled=true;b.textContent="Conferindo...";
+    try{const j=await ctrApi({acao:"admin_entrar",senha:s});inp.value="";pnlTok(j.tok);close();pnlAbre()}
+    catch(err){f.querySelector(".cerr").textContent=pnlErro(err);b.disabled=false;b.innerHTML=ICO.lock+"Entrar";inp.select()}});
+}
+function pnlFecha(){const p=$("#pnl");if(p)p.remove();document.documentElement.style.overflow=""}
+function pnlAbre(){
+  pnlFecha();const p=document.createElement("div");p.className="pnl";p.id="pnl";document.documentElement.style.overflow="hidden";
+  p.innerHTML=`<header class="ph"><div class="wrap"><span class="logo" style="width:64px" aria-hidden="true"></span><h1>Painel de Contratos</h1><span class="sp"></span>
+    <a class="btn btn-ghost" style="width:auto;padding:8px 12px" href="${pnlPasta(CTR_PASTAS.raiz)}" target="_blank" rel="noopener">Pasta no Drive</a>
+    <button class="btn btn-ghost" type="button" id="pnlSair" style="width:auto;padding:8px 12px">Sair do painel</button></div></header>
+    <div class="wrap"><nav class="pt" aria-label="Seções do painel">${[["quadro","Quadro geral"],["enviar","Enviar contrato"],["senhas","Senhas e donos"],["rubrica","Rubrica da NuRec"]].map(([k,t])=>`<button type="button" data-pt="${k}">${t}</button>`).join("")}</nav><div class="pbody" id="pnlBody"></div></div>`;
+  document.body.appendChild(p);
+  p.querySelector("#pnlSair").onclick=async()=>{try{await ctrApi({acao:"admin_sair",tok:pnlTok()})}catch(_){}pnlTok("");pnlFecha();toast("Você saiu do painel.")};
+  p.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>pnlTab(b.dataset.pt));
+  pnlCarrega().then(()=>pnlTab(PNL.tab));
+}
+async function pnlCarrega(){const B=$("#pnlBody");if(B)B.innerHTML='<p class="note">Carregando clientes e contratos...</p>';
+  try{const [j,r]=await Promise.all([pnlApi({acao:"painel"}),pnlApi({acao:"rubrica"})]);PNL.cli=j.clientes||[];PNL.rub=r.rubrica||null}
+  catch(e){if(e.code!=="sessao"&&$("#pnlBody"))$("#pnlBody").innerHTML=`<p class="note">${esc(pnlErro(e))}</p>`;throw e}}
+function pnlTab(k){PNL.tab=k;const p=$("#pnl");if(!p)return;p.querySelectorAll("[data-pt]").forEach(b=>b.classList.toggle("on",b.dataset.pt===k));
+  ({quadro:pnlQuadro,enviar:pnlEnviar,senhas:pnlSenhas,rubrica:pnlRubrica})[k]($("#pnlBody"))}
+function pnlStatus(d){if(d.status==="assinado")return {k:"assinado",t:`<span class="pill good">Assinado</span>`};
+  if(d.nurec)return {k:"cliente",t:`<span class="pill amber">Aguardando cliente</span>`};return {k:"semnurec",t:`<span class="pill amber">Sem assinatura da NuRec</span>`}}
+function pnlQuadro(B){
+  const L=PNL.cli,docs=L.flatMap(c=>c.docs.map(d=>({c,d,s:pnlStatus(d)})));
+  const n=k=>docs.filter(x=>x.s.k===k).length,sem=L.filter(c=>!c.docs.length).length;
+  const F=[["todos","Todos"],["cliente","Aguardando cliente"],["assinado","Assinados"],["semnurec","Sem assinatura da NuRec"],["sem","Sem contrato"]];
+  const vis=PNL.filtro==="todos"?L:PNL.filtro==="sem"?L.filter(c=>!c.docs.length):L.filter(c=>c.docs.some(d=>pnlStatus(d).k===PNL.filtro));
+  B.innerHTML=`<div class="pk"><div><b>${n("cliente")}</b><span>aguardando cliente</span></div><div><b>${n("assinado")}</b><span>assinados</span></div><div><b>${n("semnurec")}</b><span>sem assinatura da NuRec</span></div><div><b>${sem}</b><span>clientes sem contrato</span></div></div>
+  <div class="pf" role="group" aria-label="Filtrar por status">${F.map(([k,t])=>`<button type="button" data-f="${k}" class="${PNL.filtro===k?"on":""}">${t}</button>`).join("")}<button type="button" data-f="_r" title="Atualizar">Atualizar</button></div>
+  ${vis.length?vis.map(c=>{const ds=PNL.filtro==="todos"||PNL.filtro==="sem"?c.docs:c.docs.filter(d=>pnlStatus(d).k===PNL.filtro);
+    return `<article class="pc"><div class="r1"><h3>${esc(c.nome)}</h3>${c.erro?`<span class="pill amber">${esc(c.erro)}</span>`:""}${c.pasta?`<a class="btn btn-ghost" style="width:auto;padding:7px 11px;font-size:12.5px" href="${pnlPasta(c.pasta)}" target="_blank" rel="noopener">Abrir pasta</a>`:""}</div>
+    ${ds.length?ds.slice().reverse().map(d=>{const s=pnlStatus(d);return `<div class="doc"><div><b>${esc(d.titulo)}</b> ${s.t}<small>Enviado em ${fmtDH(d.enviado)}${d.nurec?` · NuRec: ${esc(d.nurec.nome)}`:""}${d.status==="assinado"?` · assinado por ${esc(d.assinado_por)} em ${fmtDH(d.assinado_em)}`:""}</small></div>
+      <div class="acts"><button class="btn btn-ghost" type="button" data-v="${esc(c.id)}|${esc(d.id)}">${ICO.eye}Original</button><button class="btn btn-ghost" type="button" data-d="${esc(c.id)}|${esc(d.id)}|0">${ICO.dl}Original</button>
+      ${d.status==="assinado"?`<button class="btn btn-ghost" type="button" data-v="${esc(c.id)}|${esc(d.assinado_id)}">${ICO.eye}Assinado</button><button class="btn btn-primary" type="button" data-d="${esc(c.id)}|${esc(d.assinado_id)}|1">${ICO.dl}Assinado</button>`:""}</div></div>`}).join(""):`<p class="note" style="margin:0">Nenhum contrato na pasta deste cliente.</p>`}</article>`}).join(""):`<div class="ac-empty">Nada com este filtro.</div>`}`;
+  B.querySelectorAll("[data-f]").forEach(b=>b.onclick=async()=>{if(b.dataset.f==="_r"){await pnlCarrega().catch(()=>{});return pnlTab("quadro")}PNL.filtro=b.dataset.f;pnlQuadro(B)});
+  const tit=(cid,id)=>{const c=L.find(x=>x.id===cid);const d=c&&c.docs.find(x=>x.id===id||x.assinado_id===id);return d?d.titulo:"Contrato"};
+  const pega=async(cid,id)=>{toast("Abrindo o PDF...");const j=await pnlApi({acao:"admin_pdf",cid,id});return b64bytes(j.pdf64)};
+  B.querySelectorAll("[data-v]").forEach(b=>b.onclick=async()=>{const [cid,id]=b.dataset.v.split("|");try{verBytes(await pega(cid,id),tit(cid,id))}catch(e){toast(pnlErro(e))}});
+  B.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{const [cid,id,a]=b.dataset.d.split("|");try{await baixarBytes(await pega(cid,id),fileName(tit(cid,id),a==="1"))}catch(e){toast(pnlErro(e))}});
+}
+/* rubrica: área de desenho reaproveitável */
+function pnlPad(wrap){const cv=wrap.querySelector("canvas"),ctx=cv.getContext("2d"),h=wrap.querySelector(".cpad-h");let draw=false,last=null;const st={tem:false,on:()=>{}};
+  const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2.4;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#0b2a4a";st.tem=false;h.hidden=false;st.on()};
+  const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener("pointerdown",e=>{draw=true;last=pt(e);cv.setPointerCapture(e.pointerId);e.preventDefault()});
+  cv.addEventListener("pointermove",e=>{if(!draw)return;const p=pt(e);ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();last=p;if(!st.tem){st.tem=true;h.hidden=true;st.on()}});
+  ["pointerup","pointercancel","pointerleave"].forEach(t=>cv.addEventListener(t,()=>{draw=false}));
+  wrap.querySelector(".linkbtn").onclick=size;st.size=size;st.png=()=>rubricaPng(cv);requestAnimationFrame(size);return st}
+const PADHTML=`<div class="cpad"><canvas aria-label="Espaço para desenhar a rubrica"></canvas><button class="linkbtn" type="button">Limpar</button><span class="cpad-h">Desenhe a rubrica com o dedo ou o mouse</span></div>`;
+/* reduz a rubrica para caber nas Propriedades do script (limite de 9 KB por valor) */
+function rubricaLeve(png){return new Promise(ok=>{const im=new Image();im.onload=()=>{let w=Math.min(360,im.width),out=png;
+  for(let i=0;i<8;i++){const c=document.createElement("canvas");c.width=Math.max(60,Math.round(w));c.height=Math.max(20,Math.round(w*im.height/im.width));c.getContext("2d").drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/png");if(out.length<=8600)break;w*=.8}ok(out)};im.src=png})}
+async function pnlMontaNurec(bytes,x){
+  await carregaPdfLib();const {PDFDocument,StandardFonts,rgb,degrees}=PDFLib;
+  const doc=await PDFDocument.load(bytes,{ignoreEncryption:true});
+  const f=await doc.embedFont(StandardFonts.Helvetica),fb=await doc.embedFont(StandardFonts.HelveticaBold),img=await doc.embedPng(x.png);
+  const dh=x.quando.toLocaleString("pt-BR",{timeZone:"America/Recife",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  const cod=x.hash.slice(0,12).toUpperCase(),txt=s=>String(s).replace(/[^\x20-\x7E -ÿ]/g,"");
+  const azul=rgb(.04,.16,.29),cinza=rgb(.38,.42,.47);
+  const selo=txt(`Assinado eletronicamente pela contratada NuRec (${x.nome}) em ${dh} · Código ${cod}`);
+  const lateral=p=>{const {width,height}=p.getSize();const w=f.widthOfTextAtSize(selo,6.5);p.drawText(selo,{x:width-9,y:Math.max(20,(height-w)/2),size:6.5,font:f,color:cinza,rotate:degrees(90)})};
+  doc.getPages().forEach(lateral);
+  const pg=doc.addPage([595.28,841.89]);let y=790;const L=50,W=495;
+  const wrap=(s,size)=>{const w=txt(s).split(" ");const out=[];let cur="";w.forEach(p=>{const t=cur?cur+" "+p:p;if(f.widthOfTextAtSize(t,size)>W){out.push(cur);cur=p}else cur=t});if(cur)out.push(cur);return out};
+  const linha=(rot,val,size=10.5)=>{pg.drawText(txt(rot),{x:L,y,size:8.5,font:fb,color:cinza});y-=14;wrap(val,size).forEach(t=>{pg.drawText(t,{x:L,y,size,font:f,color:azul});y-=size+4});y-=8};
+  pg.drawText("NuRec",{x:L,y,size:13,font:fb,color:azul});y-=34;
+  pg.drawText(txt("Assinatura da contratada (NuRec)"),{x:L,y,size:20,font:fb,color:azul});y-=18;
+  pg.drawRectangle({x:L,y,width:W,height:1.2,color:azul});y-=26;
+  linha("DOCUMENTO",x.titulo);
+  linha("CONTRATANTE",x.cliente);
+  linha("CONTRATADA","NuRec Company, CNPJ 65.562.025/0001-24");
+  linha("ASSINADO POR",`${x.nome}, ${x.doc.length===11?"CPF":"CNPJ"} ${fmtDoc(x.doc)}`);
+  linha("DATA E HORA (HORÁRIO DE BRASÍLIA)",dh);
+  linha("CÓDIGO DE VERIFICAÇÃO (SHA-256 DO DOCUMENTO ORIGINAL)",x.hash,8.5);
+  linha("NAVEGADOR",x.ua.slice(0,220),8.5);
+  pg.drawText("RUBRICA",{x:L,y,size:8.5,font:fb,color:cinza});y-=12;
+  let iw=Math.min(260,img.width),ih=iw*img.height/img.width;if(ih>110){ih=110;iw=ih*img.width/img.height}
+  pg.drawRectangle({x:L,y:y-ih-12,width:iw+24,height:ih+12,borderColor:rgb(.82,.85,.88),borderWidth:.8});pg.drawImage(img,{x:L+12,y:y-ih-6,width:iw,height:ih});y-=ih+40;
+  wrap("A contratada assinou eletronicamente este documento antes de disponibilizá-lo ao contratante, no painel de contratos da NuRec, acessado com senha de administrador, nos termos do art. 10, § 2º, da Medida Provisória 2.200-2/2001 e da Lei 14.063/2020. O código de verificação identifica o documento original; qualquer alteração no conteúdo gera um código diferente. A assinatura do contratante e o respectivo certificado são acrescentados ao final deste documento quando ele assinar.",9).forEach(t=>{pg.drawText(t,{x:L,y,size:9,font:f,color:cinza});y-=13});
+  y-=10;pg.drawText(txt("NuRec · CNPJ 65.562.025/0001-24 · nureccompany@gmail.com"),{x:L,y,size:8.5,font:f,color:cinza});
+  lateral(pg);
+  return await doc.save();
+}
+function pnlEnviar(B){
+  const L=PNL.cli.filter(c=>c.pasta&&!c.erro),R=PNL.rub;let file=null;
+  B.innerHTML=`<form class="pform" id="pnlEnv" autocomplete="off">
+    <p class="note" style="margin:0">O contrato sai daqui já assinado pela NuRec, com a página "Assinatura da contratada (NuRec)" no fim, e vai direto para a pasta do cliente no Drive. Na hora ele aparece na aba Contrato do cliente.</p>
+    <label class="cfield">Cliente<select id="peC" required><option value="">Escolha o cliente</option>${L.map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("")}</select></label>
+    <label class="pdrop" id="peD" tabindex="0"><input type="file" id="peF" accept="application/pdf,.pdf"><span id="peN">Toque para escolher o PDF do contrato (até 20 MB)</span></label>
+    <label class="cfield">Título do contrato<input id="peT" required maxlength="120" placeholder="Ex.: Contrato de Prestação de Serviço 2027"></label>
+    <div class="cgrid"><label class="cfield">Quem assina pela NuRec<input id="peNm" required maxlength="120" value="${esc(R&&R.nome||"Ian Miguel")}"></label>
+      <label class="cfield">CPF de quem assina<input id="peDc" required inputmode="numeric" maxlength="18" placeholder="Somente números" value="${esc(R&&R.doc||"")}"></label></div>
+    <div class="cfield"><span>Rubrica da NuRec</span>${R?`<div class="prub"><img alt="Rubrica salva" src="${esc(R.png)}"><label class="ccheck" style="margin:0"><input type="checkbox" id="peUs" checked><span>Usar a rubrica salva</span></label></div>`:""}
+      <div id="pePadW" ${R?"hidden":""}>${PADHTML}<label class="ccheck" style="margin-top:8px"><input type="checkbox" id="peSv" ${R?"":"checked"}><span>Salvar esta rubrica para os próximos envios</span></label></div></div>
+    <label class="ccheck"><input type="checkbox" id="peOk"><span>Conferi o contrato e assino eletronicamente pela NuRec.</span></label>
+    <p class="cerr" id="peE" role="alert"></p>
+    <div class="cgate"><button class="btn btn-ghost" type="button" id="pePv" style="width:auto">${ICO.eye}Pré-visualizar</button><button class="btn btn-primary" type="submit" id="peB" style="width:auto">${ICO.pen}Assinar pela NuRec e enviar</button></div></form>`;
+  const $$=s=>B.querySelector(s),pad=pnlPad($$("#pePadW"));
+  const usaSalva=()=>!!(R&&$$("#peUs")&&$$("#peUs").checked);
+  if(R)$$("#peUs").onchange=()=>{$$("#pePadW").hidden=usaSalva();if(!usaSalva())requestAnimationFrame(pad.size)};
+  $$("#peF").onchange=()=>{const f=$$("#peF").files[0];$$("#peE").textContent="";if(!f)return;
+    if(f.size>20*1024*1024){file=null;$$("#peN").textContent="Toque para escolher o PDF do contrato (até 20 MB)";$$("#peE").textContent="Esse arquivo passa de 20 MB.";return}
+    file=f;$$("#peD").classList.add("on");$$("#peN").textContent=f.name+" · "+(f.size/1048576).toLocaleString("pt-BR",{maximumFractionDigits:1})+" MB";
+    if(!$$("#peT").value.trim())$$("#peT").value=f.name.replace(/\.pdf$/i,"").replace(/[_]+/g," ")};
+  const docOk=v=>{const d=v.replace(/\D/g,"");return d.length===11||d.length===14};
+  const monta=async()=>{const cid=$$("#peC").value,c=L.find(x=>x.id===cid),t=$$("#peT").value.trim(),nome=$$("#peNm").value.trim().replace(/\s+/g," "),doc=$$("#peDc").value.replace(/\D/g,"");
+    if(!c)throw new Error("Escolha o cliente.");if(!file)throw new Error("Escolha o PDF do contrato.");if(!t)throw new Error("Dê um título ao contrato.");
+    if(nome.split(" ").length<2)throw new Error("Informe o nome completo de quem assina pela NuRec.");if(!docOk(doc))throw new Error("CPF ou CNPJ inválido.");
+    if(!usaSalva()&&!pad.tem)throw new Error("Desenhe a rubrica da NuRec.");
+    const bytes=new Uint8Array(await file.arrayBuffer()),hash=await sha256hex(bytes),png=usaSalva()?R.png:pad.png();
+    const pdf=await pnlMontaNurec(bytes,{titulo:t,cliente:c.nome,nome,doc,quando:new Date(),hash,png,ua:navigator.userAgent});return {c,t,nome,doc,hash,png,pdf}};
+  $$("#pePv").onclick=async()=>{$$("#peE").textContent="";try{const m=await monta();verBytes(m.pdf,m.t)}catch(e){$$("#peE").textContent=e.message||"Não consegui montar o PDF. Ele pode estar protegido."}};
+  $$("#pnlEnv").addEventListener("submit",async e=>{e.preventDefault();const b=$$("#peB");$$("#peE").textContent="";
+    if(!$$("#peOk").checked){$$("#peE").textContent="Marque a confirmação antes de assinar.";return}
+    b.disabled=true;b.textContent="Assinando e enviando...";
+    try{const m=await monta();
+      if(!usaSalva()&&$$("#peSv")&&$$("#peSv").checked){try{await pnlApi({acao:"salvar_rubrica",png:await rubricaLeve(m.png),nome:m.nome,doc:m.doc});const r=await pnlApi({acao:"rubrica"});PNL.rub=r.rubrica}catch(_){toast("O contrato segue, mas não consegui salvar a rubrica.")}}
+      await pnlApi({acao:"enviar",cid:m.c.id,titulo:m.t,nome:m.nome,doc:m.doc,hash_orig:m.hash,ua:navigator.userAgent,pdf64:bytes64(m.pdf)});
+      toast("Contrato assinado pela NuRec e enviado para "+m.c.nome+".");PNL.filtro="todos";await pnlCarrega();pnlTab("quadro")}
+    catch(err){$$("#peE").textContent=err.code?pnlErro(err):(err.message||"Não consegui montar o PDF.");b.disabled=false;b.innerHTML=ICO.pen+"Assinar pela NuRec e enviar"}});
+}
+function pnlSenhas(B){
+  const L=PNL.cli;const novaSenha=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return String(100000+a[0]%900000)};
+  B.innerHTML=`<p class="note" style="margin:0 0 14px">Senha da aba Contrato de cada cliente e o nome do dono, que é quem assina. Tudo fica gravado na aba Clientes da planilha de controle. O WhatsApp abre com a mensagem pronta, você só confere e envia.</p>
+  ${L.map(c=>`<article class="pc" data-c="${esc(c.id)}"><div class="r1"><h3>${esc(c.nome)}</h3>${c.pasta?`<a class="btn btn-ghost" style="width:auto;padding:7px 11px;font-size:12.5px" href="${pnlPasta(c.pasta)}" target="_blank" rel="noopener">Abrir pasta</a>`:""}</div>
+    <div class="ps"><label class="cfield">Nome do dono<input data-k="dono" value="${esc(c.dono)}" maxlength="120"></label><label class="cfield">WhatsApp do dono<input data-k="whats" value="${esc(c.whats)}" inputmode="tel" placeholder="81 99999-9999" maxlength="20"></label>
+    <label class="cfield">Senha da área de contrato<input data-k="senha" value="${esc(c.senha)}" maxlength="40" spellcheck="false"></label><div class="acts" style="grid-column:auto;justify-content:flex-start"><button class="btn btn-ghost" type="button" data-a="nova">Gerar nova</button></div>
+    <div class="acts"><button class="btn btn-ghost" type="button" data-a="wa">Enviar senha no WhatsApp</button><button class="btn btn-primary" type="button" data-a="salvar">Salvar</button></div></div></article>`).join("")}`;
+  B.querySelectorAll(".pc[data-c]").forEach(card=>{const cid=card.dataset.c,c=L.find(x=>x.id===cid),v=k=>card.querySelector(`[data-k=${k}]`).value.trim();
+    card.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+      if(a==="nova"){card.querySelector("[data-k=senha]").value=novaSenha();toast("Senha nova gerada. Clique em Salvar para valer.");return}
+      if(a==="wa"){if(v("senha")!==c.senha){toast("Salve a senha nova antes de enviar.");return}const dono=v("dono"),n=v("whats").replace(/\D/g,""),tel=n?(n.length<=11?"55"+n:n):"";
+        const t=`Olá${dono?", "+dono.split(" ")[0]:""}! A senha da área de contrato da ${c.nome} no site da NuRec é: ${c.senha}\n\nEntre em ${PUB_URL} com o @ da empresa, abra a aba Contrato e use essa senha para ler e assinar. Não compartilhe a senha.`;
+        window.open(`https://wa.me/${tel}?text=${encodeURIComponent(t)}`,"_blank","noopener");return}
+      if(a==="salvar"){if(v("senha").length<4){toast("A senha precisa ter pelo menos 4 caracteres.");return}b.disabled=true;b.textContent="Salvando...";
+        try{await pnlApi({acao:"salvar_cliente",cid,nome:c.nome,senha:v("senha"),dono:v("dono"),whats:v("whats")});c.senha=v("senha");c.dono=v("dono");c.whats=v("whats");toast("Salvo na planilha.")}
+        catch(err){toast(pnlErro(err))}b.disabled=false;b.textContent="Salvar"}});
+  });
+}
+function pnlRubrica(B){const R=PNL.rub;
+  B.innerHTML=`<div class="pform"><p class="note" style="margin:0">A rubrica salva fica guardada no servidor da NuRec, não no site, e pode ser usada em qualquer envio depois de entrar no painel.</p>
+    ${R?`<div class="prub"><img alt="Rubrica salva" src="${esc(R.png)}"><div><b>${esc(R.nome||"")}</b><small style="display:block;color:var(--muted)">salva em ${fmtDH(R.em)}</small></div><span style="flex:1"></span><button class="btn btn-ghost" type="button" id="prA" style="width:auto">Apagar rubrica salva</button></div>`:`<div class="ac-empty">Nenhuma rubrica salva ainda.</div>`}
+    <div class="cgrid"><label class="cfield">Nome de quem assina<input id="prN" maxlength="120" value="${esc(R&&R.nome||"Ian Miguel")}"></label><label class="cfield">CPF<input id="prD" inputmode="numeric" maxlength="18" placeholder="Somente números" value="${esc(R&&R.doc||"")}"></label></div>
+    <div class="cfield"><span>${R?"Desenhar nova rubrica":"Desenhar rubrica"}</span><div id="prW">${PADHTML}</div></div>
+    <p class="cerr" id="prE" role="alert"></p><div class="cgate"><span></span><button class="btn btn-primary" type="button" id="prS" style="width:auto">Salvar rubrica</button></div></div>`;
+  const pad=pnlPad(B.querySelector("#prW"));
+  if(R)B.querySelector("#prA").onclick=async()=>{try{await pnlApi({acao:"salvar_rubrica",apagar:true});PNL.rub=null;toast("Rubrica apagada.");pnlRubrica(B)}catch(e){toast(pnlErro(e))}};
+  B.querySelector("#prS").onclick=async()=>{const e=B.querySelector("#prE"),nome=B.querySelector("#prN").value.trim().replace(/\s+/g," "),doc=B.querySelector("#prD").value.replace(/\D/g,"");e.textContent="";
+    if(!pad.tem){e.textContent="Desenhe a rubrica.";return}if(nome.split(" ").length<2){e.textContent="Informe o nome completo.";return}if(doc&&doc.length!==11&&doc.length!==14){e.textContent="CPF ou CNPJ inválido.";return}
+    try{await pnlApi({acao:"salvar_rubrica",png:await rubricaLeve(pad.png()),nome,doc});const r=await pnlApi({acao:"rubrica"});PNL.rub=r.rubrica;toast("Rubrica salva.");pnlRubrica(B)}catch(err){e.textContent=pnlErro(err)}};
+}
+{const b=$("#pnlOpen");if(b)b.addEventListener("click",()=>pnlPorta());if(/github\.io$/.test(location.hostname)&&pnlTok())setTimeout(pnlAbre,0)}
 
 /* ---------- resultados gerais (tráfego pago) ---------- */
 function geralBlk(c){const g=c.geral,cp=g.conv?g.inv/g.conv:0,C=g.campanhas,mc=Math.max(...C.map(x=>x.conv),1),cps=C.map(x=>x.conv?x.inv/x.conv:0),mcp=Math.max(...cps,0.01),M=g.meses,mm=Math.max(...M.map(x=>x.conv),1);
